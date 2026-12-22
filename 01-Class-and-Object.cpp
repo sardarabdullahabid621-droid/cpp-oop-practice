@@ -9,8 +9,8 @@ class Student {
 
 
     void displayDetails (){
-        cout << "Student name :- " << name << endl ;
-        cout << "Student age :- " << age  ;
+        cout << "Student name is :- " << name << endl ;
+        cout << "Student age is :- " << age  ;
     }
 };
 
