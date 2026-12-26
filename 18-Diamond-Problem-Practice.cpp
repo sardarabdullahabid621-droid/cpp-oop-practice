@@ -1,8 +1,14 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
+// Scope Resolution Operator (::) explicitly selects
+// an inheritance path, but duplicate base copies remain.
 
-//   ihs  :: ko C++ mein Scope Resolution Operator kehte hain.
+// Virtual Inheritance ensures only one shared copy
+// of the common base class exists.
+
+// Base Class
 class Person
 {
 public:
@@ -19,7 +25,7 @@ public:
     }
 };
 
-class Student : public Person
+class Student : virtual public Person
 {
 public:
     Student(string studentName) : Person(studentName)
@@ -28,7 +34,7 @@ public:
     }
 };
 
-class Employee : public Person
+class Employee : virtual public Person
 {
 public:
     Employee(string employeeName) : Person(employeeName)
@@ -37,11 +43,18 @@ public:
     }
 };
 
+
 class TeachingAssistant : public Student, public Employee
 {
-
 public:
-    TeachingAssistant(string studentName, string employeeName) : Student(studentName), Employee(employeeName)
+    TeachingAssistant(
+        string personName,
+        string studentName,
+        string employeeName
+    )
+        : Person(personName),
+          Student(studentName),
+          Employee(employeeName)
     {
         cout << "TeachingAssistant Constructor" << endl;
     }
@@ -49,10 +62,17 @@ public:
 
 int main()
 {
-    TeachingAssistant ta1("Abdullah via Student",
-                          "Abdullah via Employee");
+    cout << "--- Creating Object ---" << endl;
 
-    ta1.Student::displayPerson();
+    TeachingAssistant ta1(
+        "Abdullah",
+        "Student Data",
+        "Employee Data"
+    );
 
-    ta1.Employee::displayPerson();
+    cout << "\n--- Accessing Person Data ---" << endl;
+
+    ta1.displayPerson();
+
+    return 0;
 }
