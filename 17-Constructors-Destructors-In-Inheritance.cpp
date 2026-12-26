@@ -15,7 +15,7 @@ public:
 
 
     ~Person (){
-        cout << "Person Destructor" << name << endl ;
+        cout << "Person Destructor :- " << name << endl ;
     }
 };
 
